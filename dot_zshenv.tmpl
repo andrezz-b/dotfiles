@@ -62,10 +62,11 @@ export EDITOR=nvim
 {{ else -}}
 export EDITOR=vim
 {{ end -}}
-{{- if and .is_work (eq .chezmoi.os "darwin") }}
-# Secrets. GitHub comes from gh (run `gh auth login`), the rest from the Keychain.
+# GitHub token from gh (run `gh auth login`). Avoids API rate limits, e.g. chezmoi's gitHubReleases.
 export GH_TOKEN=$($HOME/.local/share/mise/shims/gh auth token 2>/dev/null)
 export GITHUB_TOKEN=$GH_TOKEN
+{{ if and .is_work (eq .chezmoi.os "darwin") -}}
+# Secrets. The rest come from the Keychain.
 export GITHUB_PERSONAL_ACCESS_TOKEN=$GH_TOKEN
 export NPM_TOKEN=$GH_TOKEN
 export NPM_AUTH_TOKEN=$GH_TOKEN
