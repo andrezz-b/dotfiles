@@ -1,5 +1,7 @@
 scripts/
 README.md
+AGENTS.md
+CLAUDE.md
 
 {{ if ne .chezmoi.os "linux" }}
 .chezmoiscripts/linux/**
