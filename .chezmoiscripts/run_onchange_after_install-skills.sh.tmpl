@@ -1,0 +1,24 @@
+#!/bin/bash
+# Installs the agent skills that are missing, for Codex/OpenCode/Pi (universal) and Claude Code. Updates: `uu`.
+{{- $public := list "kunchenguid/gh-axi gh-axi" "vercel-labs/skills find-skills" }}
+{{- $lego := list }}
+{{- if .is_work }}
+{{- $lego = list "atlas-harness-setup" "lego-update-ai-models" "lego-diagram" "atlas-all-repos" "atlas-debug" "atlas-debug-github" "atlas-debug-grafana" "atlas-debug-temporal" "atlas-mcp" "atlas-pr" "atlas-review" }}
+{{- end }}
+# Skills: {{ $public | join ", " }}{{ range $lego }}, {{ . }}{{ end }}
+set -uo pipefail
+export PATH="$HOME/.local/share/mise/shims:$PATH"
+
+# Own gh login, not the GH_TOKEN env token
+GH=$(command -v gh) || { echo "gh not installed, skipping skills"; exit 0; }
+gh() { env -u GH_TOKEN -u GITHUB_TOKEN "$GH" "$@"; }
+gh auth status >/dev/null 2>&1 || { echo "gh not logged in, skipping skills (run gh auth login, then chezmoi apply --force)"; exit 0; }
+
+install() { # repo skill
+  [ -f "$HOME/.agents/skills/$2/SKILL.md" ] && [ -f "$HOME/.claude/skills/$2/SKILL.md" ] && return
+  for agent in universal claude-code; do gh skills install "$1" "$2" --scope user --agent "$agent"; done
+}
+{{ range $public }}install {{ . }}
+{{ end -}}
+{{ range $lego }}install LEGO/atlas-agora {{ . }}
+{{ end -}}

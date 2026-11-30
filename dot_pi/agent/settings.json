@@ -1,0 +1,13 @@
+{
+  "defaultProvider": "lego-anthropic",
+  "defaultModel": "eu.anthropic.claude-sonnet-5-5",
+  "enabledModels": [
+    "lego-anthropic/eu.anthropic.claude-opus-5-5",
+    "lego-anthropic/eu.anthropic.claude-sonnet-5-5",
+    "lego-anthropic/eu.anthropic.claude-haiku-5-5",
+    "lego-openai/gpt-6.2-sol-2026-11-17",
+    "lego-openai/gpt-6.1-terra-2026-10-26",
+    "lego-openai/gpt-6-luna-2026-09-22",
+    "lego-openai/gpt-6.2-astra-2026-11-17"
+  ]
+}

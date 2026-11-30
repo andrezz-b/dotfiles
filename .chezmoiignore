@@ -8,3 +8,16 @@ README.md
 {{ if ne .chezmoi.os "darwin" }}
 .chezmoiscripts/darwin/**
 {{ end }}
+{{ if not .is_work }}
+.claude/settings.json
+.claude/mcp.json
+{{ end }}
+{{ if not .is_work }}
+.agents/skills/lego-update-ai-models-chezmoi
+.claude/skills/lego-update-ai-models-chezmoi
+{{ end }}
+{{ if not .is_work }}
+.codex
+.pi
+.config/opencode/opencode.jsonc
+{{ end }}

@@ -1,0 +1,9 @@
+model_provider = "amg"
+model = "gpt-6.1-terra"
+
+[model_providers.amg]
+name = "AI Model Gateway"
+base_url = "https://api.genai.thelegogroup.com/openai/v1"
+env_key = "AMG_API_KEY"
+wire_api = "responses"
+requires_openai_auth = false

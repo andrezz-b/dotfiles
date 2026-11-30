@@ -1,0 +1,22 @@
+#!/bin/bash
+# Work only (see .chezmoiignore)
+# Merge-only: Claude Code rewrites settings.json itself, so only add what is missing.
+# Existing keys (and the models that lego-update-ai-models keeps current) always win.
+set -euo pipefail
+in=$(cat); [ -n "$in" ] || in='{}'
+printf '%s' "$in" | jq '
+  .extraKnownMarketplaces = ({
+    "ponytail": {"source": {"source": "github", "repo": "DietrichGebert/ponytail"}},
+    "gcx-marketplace": {"source": {"source": "github", "repo": "grafana/gcx"}}
+  } + (.extraKnownMarketplaces // {}))
+  | del(.extraKnownMarketplaces.ory)
+  | .apiKeyHelper //= "printenv AMG_API_KEY"
+  | .env = {
+    "CLAUDE_CODE_USE_BEDROCK": "1",
+    "AWS_REGION": "eu-central-1",
+    "ANTHROPIC_BEDROCK_BASE_URL": "https://api.genai.thelegogroup.com",
+    "CLAUDE_CODE_SKIP_BEDROCK_AUTH": "1",
+    "CLAUDE_CODE_DISABLE_BEDROCK_CONTENT_TYPE_GUARD": "1",
+    "DISABLE_AUTOUPDATER": "1"
+  } + (.env // {})
+'
