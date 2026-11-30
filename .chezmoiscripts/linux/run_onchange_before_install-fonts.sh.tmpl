@@ -1,0 +1,13 @@
+#!/bin/bash
+
+{{- $nerdFontsVersion := (gitHubLatestRelease "ryanoasis/nerd-fonts").TagName }}
+# Nerd Fonts release: {{ $nerdFontsVersion }} (re-runs when a new release is published)
+
+set -euo pipefail
+
+FONT_DIR="$HOME/.local/share/fonts/JetBrainsMonoNerdFont"
+
+mkdir -p "$FONT_DIR"
+curl -fsSL "https://github.com/ryanoasis/nerd-fonts/releases/download/{{ $nerdFontsVersion }}/JetBrainsMono.tar.xz" \
+    | tar -xJ -C "$FONT_DIR"
+fc-cache -f

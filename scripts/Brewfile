@@ -21,4 +21,4 @@ brew "sesh"             # Tmux session manager
 brew "jandedobbeleer/oh-my-posh/oh-my-posh"  # Prompt theme engine
 
 # Applications
-cask "font-jetbrains-mono"
+cask "font-jetbrains-mono-nerd-font"
