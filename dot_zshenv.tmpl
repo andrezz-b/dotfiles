@@ -1,0 +1,77 @@
+# Read by every zsh (agents included): secrets, helpers, SSH agent, EDITOR. PATH lives in ~/.zprofile.
+{{ if eq .chezmoi.os "darwin" -}}
+# Keychain secrets (service name == env var name, filled from Bitwarden by chezmoi)
+get-secret() {
+  security find-generic-password -a "$USER" -s "$1" -w 2>/dev/null
+}
+{{- if .is_work }}
+
+set-secret() {
+  security add-generic-password -U -a "$USER" -s "$1" -w
+}
+
+delete-secret() {
+  security delete-generic-password -a "$USER" -s "$1" >/dev/null
+}
+{{- end }}
+{{- else -}}
+# ponytail: secret-tool (gnome-keyring/KWallet); no Linux secrets are synced yet
+get-secret() {
+  secret-tool lookup service "$1" 2>/dev/null
+}
+{{- end }}
+
+# Update everything that is installed
+uu() {
+  local failed=0
+{{- if eq .chezmoi.os "darwin" }}
+  [[ -x /Applications/Privileges.app/Contents/MacOS/PrivilegesCLI ]] && /Applications/Privileges.app/Contents/MacOS/PrivilegesCLI -a
+  if command -v brew >/dev/null; then
+    HOMEBREW_NO_ASK=1 brew update || failed=1
+    HOMEBREW_NO_ASK=1 brew upgrade --yes || failed=1
+    HOMEBREW_NO_ASK=1 brew cleanup || failed=1
+  fi
+{{- end }}
+  if command -v mise >/dev/null; then
+    mise -y upgrade --bump || failed=1
+    mise -y prune || failed=1
+    mise -y cache clear || failed=1
+  fi
+  command -v gh >/dev/null && { gh skill update --all || failed=1; }
+  command -v pi >/dev/null && { pi update --extensions || failed=1; }
+  command -v chezmoi >/dev/null && { chezmoi update || failed=1; }
+  return $failed
+}
+
+# Bitwarden SSH agent
+{{- if eq .chezmoi.os "darwin" }}
+export SSH_AUTH_SOCK=$HOME/.bitwarden-ssh-agent.sock
+{{- else if eq .chezmoi.os "linux" }}
+for sock in "$HOME/snap/bitwarden/current/.bitwarden-ssh-agent.sock" \
+            "$HOME/.var/app/com.bitwarden.desktop/data/.bitwarden-ssh-agent.sock" \
+            "$HOME/.bitwarden-ssh-agent.sock"; do
+  [ -S "$sock" ] && { export SSH_AUTH_SOCK=$sock; break; }
+done
+unset sock
+{{- end }}
+
+{{ if stat (printf "%s/.local/bin/nvim" .chezmoi.homeDir) -}}
+export EDITOR=$HOME/.local/bin/nvim
+{{ else if lookPath "nvim" -}}
+export EDITOR=nvim
+{{ else -}}
+export EDITOR=vim
+{{ end -}}
+{{- if and .is_work (eq .chezmoi.os "darwin") }}
+# Secrets. GitHub comes from gh (run `gh auth login`), the rest from the Keychain.
+export GH_TOKEN=$($HOME/.local/share/mise/shims/gh auth token 2>/dev/null)
+export GITHUB_TOKEN=$GH_TOKEN
+export GITHUB_PERSONAL_ACCESS_TOKEN=$GH_TOKEN
+export NPM_TOKEN=$GH_TOKEN
+export NPM_AUTH_TOKEN=$GH_TOKEN
+export LEGO_NPM_AUTH_TOKEN=$GH_TOKEN
+export HOMEBREW_GITHUB_API_TOKEN=$GH_TOKEN
+
+export AMG_API_KEY=$(get-secret AMG_API_KEY)
+export GRAFANA_SERVICE_ACCOUNT_TOKEN=$(get-secret GRAFANA_SERVICE_ACCOUNT_TOKEN)
+{{- end }}

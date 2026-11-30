@@ -1,0 +1,14 @@
+# Login shells: PATH and tool shims (non-interactive, so agents and GUI apps get them too)
+{{ if eq .chezmoi.os "darwin" -}}
+eval "$(/opt/homebrew/bin/brew shellenv)"
+# App-provided CLIs (Docker Desktop, JetBrains Toolbox, Obsidian)
+export PATH="$PATH:$HOME/.docker/bin"
+export PATH="$PATH:$HOME/Library/Application Support/JetBrains/Toolbox/scripts"
+export PATH="$PATH:/Applications/Obsidian.app/Contents/MacOS"
+{{ end -}}
+{{ if eq .chezmoi.os "linux" -}}
+[ -d "$HOME/.local/texlive/2026/bin/x86_64-linux" ] && export PATH="$HOME/.local/texlive/2026/bin/x86_64-linux:$PATH"
+{{ end -}}
+[ -d "$HOME/.antigravity/antigravity/bin" ] && export PATH="$HOME/.antigravity/antigravity/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
+command -v mise >/dev/null && eval "$(mise activate zsh --shims)"

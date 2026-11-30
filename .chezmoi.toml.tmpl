@@ -1,7 +1,4 @@
-{{- $is_work := false -}}
-{{- if (eq .chezmoi.hostname "M-03847") -}}
-{{-   $is_work = true -}}
-{{- end -}}
+{{- $is_work := promptBoolOnce . "is_work" "Is this a work machine" (eq .chezmoi.hostname "M-03847") -}}
 
 [data]
     is_work = {{ $is_work }}
