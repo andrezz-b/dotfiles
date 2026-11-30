@@ -2,6 +2,8 @@
 
 set -euo pipefail
 
+export GITHUB_TOKEN={{ (bitwarden "item" "Secret-GitHubAPIPAT").login.password | quote }}
+
 # Update package list
 sudo apt-get update
 
@@ -21,9 +23,6 @@ sudo apt-get install -y \
 
 # Create .local/bin directory
 mkdir -p ~/.local/bin
-
-# Install zoxide
-curl -sSfL https://raw.githubusercontent.com/ajeetdsouza/zoxide/main/install.sh | sh
 
 # Install mise
 curl https://mise.run | sh

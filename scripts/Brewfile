@@ -7,7 +7,6 @@ brew "eza"              # Modern ls replacement
 brew "bat"              # Cat with syntax highlighting
 brew "fzf"              # Fuzzy finder
 brew "fd"               # Modern find replacement
-brew "zoxide"           # Smarter cd command
 brew "mise"             # Runtime version manager
 brew "lazygit"
 brew "ripgrep"
