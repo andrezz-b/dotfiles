@@ -63,10 +63,16 @@ check_command "fd" "fd (Modern find replacement)"
 check_command "zoxide" "zoxide (Smarter cd command)"
 check_command "mise" "mise (Runtime version manager)"
 check_command "bw" "bitwarden-cli"
+check_command "gh" "gh (GitHub CLI)"
+check_command "jq" "jq"
+check_command "uv" "uv (Python package manager)"
 check_command "lazygit" "lazygit"
 check_command "rg" "ripgrep"
 check_command "convert" "imagemagick" "-version"
 check_command "nvim" "neovim (Text editor)"
+if [[ "$OSTYPE" == "linux-gnu"* ]]; then
+    check_command "secret-tool" "secret-tool (libsecret-tools)" "none"
+fi
 echo ""
 
 # Terminal & Prompt
@@ -77,10 +83,22 @@ check_command "sesh" "sesh (Tmux session manager)"
 check_command "oh-my-posh" "oh-my-posh (Prompt theme engine)"
 echo ""
 
+# Agent harnesses (work machines only)
+echo "Agent Tools (optional):"
+echo "-----------------------"
+for t in claude codex opencode pi; do
+    if command -v "$t" &>/dev/null; then
+        echo -e "${GREEN}✓${NC} $t ($(command -v "$t"))"
+    else
+        echo -e "${YELLOW}-${NC} $t not installed"
+    fi
+done
+echo ""
+
 # Applications
 echo "Applications:"
 echo "-------------"
-check_command "kitty" "kitty (Terminal emulator)" "+version"
+check_command "kitty" "kitty (Terminal emulator)" "--version"
 echo ""
 
 # Summary
@@ -103,7 +121,7 @@ else
         echo "  Or: brew bundle --file=~/.local/share/chezmoi/scripts/Brewfile"
     elif [[ "$OSTYPE" == "linux-gnu"* ]]; then
         echo "  Run: chezmoi apply"
-        echo "  Or manually run: ~/.local/share/chezmoi/scripts/run_once_before_install-packages-linux.sh.tmpl"
+        echo "  Or manually run: ~/.local/share/chezmoi/.chezmoiscripts/linux/run_once_before_install-packages.sh.tmpl (after rendering, e.g. chezmoi execute-template)"
     fi
     exit 1
 fi

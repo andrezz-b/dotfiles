@@ -14,7 +14,11 @@ zinit light zsh-users/zsh-autosuggestions
 zinit light jeffreytse/zsh-vi-mode
 
 # Load completions
-autoload -U compinit && compinit
+# Rebuild the dump once a day, otherwise skip the security check
+autoload -Uz compinit
+_zcd=(${ZDOTDIR:-$HOME}/.zcompdump(N.mh+24))
+if (( $#_zcd )); then compinit; else compinit -C; fi
+unset _zcd
 
 # fzf-tab should be loaded after compinit
 zinit light Aloxaf/fzf-tab
@@ -23,18 +27,15 @@ zinit light Aloxaf/fzf-tab
 zinit cdreplay -q
 
 # History
-HISTSIZE=2000
+HISTSIZE=50000
 HISTFILE=~/.zsh_history
 SAVEHIST=$HISTSIZE
-HISTDUP=erase
-setopt appendhistory
 setopt sharehistory
+setopt extended_history
 setopt hist_ignore_space
 setopt hist_ignore_all_dups
 setopt hist_save_no_dups
-setopt hist_ignore_dups
 setopt hist_find_no_dups
-
 
 # Completion styling
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
@@ -144,4 +145,10 @@ bindkey "^[[1;5D" backward-word
 # Bitwarden login
 bwlogin() {
   export BW_SESSION="$(bw unlock --raw)"
+}
+
+# Force compinit to rebuild its dump (the cached dump hides new completions for up to 24h)
+clear-zcompdump() {
+  rm -f "${ZDOTDIR:-$HOME}"/.zcompdump*
+  echo "Removed zcompdump, restart the shell (exec zsh)"
 }
