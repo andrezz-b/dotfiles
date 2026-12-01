@@ -15,9 +15,4 @@ fi
 # Install packages from Brewfile
 brew bundle --file={{ .chezmoi.sourceDir }}/scripts/Brewfile
 
-# Install Kitty terminal emulator (replacing /Applications/kitty.app needs admin rights)
-PRIV=/Applications/Privileges.app/Contents/MacOS/PrivilegesCLI
-[ -x "$PRIV" ] && "$PRIV" -a
-curl -L https://sw.kovidgoyal.net/kitty/installer.sh | sh /dev/stdin
-
 echo "Package installation complete!"

@@ -1,0 +1,24 @@
+#!/bin/bash
+# kitty version: {{ output "curl" "-fsSL" "https://sw.kovidgoyal.net/kitty/current-version.txt" | trim }}
+# The line above changes when a new kitty is released, so chezmoi re-runs this script only then.
+
+set -euo pipefail
+
+{{ if eq .chezmoi.os "darwin" -}}
+# Replacing /Applications/kitty.app needs admin rights
+PRIV=/Applications/Privileges.app/Contents/MacOS/PrivilegesCLI
+[ -x "$PRIV" ] && "$PRIV" -a
+curl -L https://sw.kovidgoyal.net/kitty/installer.sh | sh /dev/stdin
+{{- else -}}
+curl -L https://sw.kovidgoyal.net/kitty/installer.sh | sh /dev/stdin launch=n
+
+# Put kitty and kitten on PATH
+ln -sf ~/.local/kitty.app/bin/kitty ~/.local/kitty.app/bin/kitten ~/.local/bin/
+
+# Desktop entries (kitty-open.desktop opens text files and images from the file manager)
+cp ~/.local/kitty.app/share/applications/kitty.desktop ~/.local/kitty.app/share/applications/kitty-open.desktop ~/.local/share/applications/
+sed -i "s|Icon=kitty|Icon=$(readlink -f ~)/.local/kitty.app/share/icons/hicolor/256x256/apps/kitty.png|g" ~/.local/share/applications/kitty*.desktop
+sed -i "s|Exec=kitty|Exec=$(readlink -f ~)/.local/kitty.app/bin/kitty|g" ~/.local/share/applications/kitty*.desktop
+# Make xdg-terminal-exec (and desktop environments that support it) use kitty
+echo 'kitty.desktop' > ~/.config/xdg-terminals.list
+{{- end }}
