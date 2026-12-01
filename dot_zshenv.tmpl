@@ -1,10 +1,9 @@
 # Read by every zsh (agents included): secrets, helpers, SSH agent, EDITOR. PATH lives in ~/.zprofile.
-{{ if eq .chezmoi.os "darwin" -}}
-# Keychain secrets (service name == env var name, filled from Bitwarden by chezmoi)
+# Secrets live in the OS keychain (service name == env var name)
+{{- if eq .chezmoi.os "darwin" }}
 get-secret() {
   security find-generic-password -a "$USER" -s "$1" -w 2>/dev/null
 }
-{{- if .is_work }}
 
 set-secret() {
   security add-generic-password -U -a "$USER" -s "$1" -w
@@ -13,11 +12,18 @@ set-secret() {
 delete-secret() {
   security delete-generic-password -a "$USER" -s "$1" >/dev/null
 }
-{{- end }}
-{{- else -}}
-# ponytail: secret-tool (gnome-keyring/KWallet); no Linux secrets are synced yet
+{{- else }}
+# secret-tool talks to the Secret Service (gnome-keyring); apt: libsecret-tools
 get-secret() {
   secret-tool lookup service "$1" 2>/dev/null
+}
+
+set-secret() {
+  secret-tool store --label="$1" service "$1"
+}
+
+delete-secret() {
+  secret-tool clear service "$1"
 }
 {{- end }}
 
@@ -61,13 +67,14 @@ done
 unset sock
 {{- end }}
 
-{{ if stat (printf "%s/.local/bin/nvim" .chezmoi.homeDir) -}}
-export EDITOR=$HOME/.local/bin/nvim
-{{ else if lookPath "nvim" -}}
-export EDITOR=nvim
-{{ else -}}
-export EDITOR=vim
-{{ end -}}
+if [ -x "$HOME/.local/bin/nvim" ]; then
+  export EDITOR=$HOME/.local/bin/nvim
+elif command -v nvim >/dev/null; then
+  export EDITOR=nvim
+else
+  export EDITOR=vim
+fi
+
 # GitHub token from gh (run `gh auth login`). Avoids API rate limits, e.g. chezmoi's gitHubReleases.
 export GH_TOKEN=$($HOME/.local/share/mise/shims/gh auth token 2>/dev/null)
 export GITHUB_TOKEN=$GH_TOKEN
