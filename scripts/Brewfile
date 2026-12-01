@@ -16,7 +16,6 @@ brew "neovim"           # Text editor
 
 # Terminal & Prompt
 brew "tmux"             # Terminal multiplexer
-brew "sesh"             # Tmux session manager
 brew "jandedobbeleer/oh-my-posh/oh-my-posh"  # Prompt theme engine
 
 # Applications
