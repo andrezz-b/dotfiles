@@ -45,6 +45,8 @@ uu() {
   fi
 {{- end }}
   if command -v mise >/dev/null; then
+    # Fails when mise was installed another way (e.g. brew); ignore
+    mise self-update -y || true
     mise -y upgrade --bump || failed=1
     mise -y prune || failed=1
     mise -y cache clear || failed=1
