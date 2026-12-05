@@ -7,7 +7,6 @@ sh -c "$(curl -fsLS get.chezmoi.io/lb)" -- init --apply andrezz-b
 - bw-cli-install fails after updating github PAT (the template tries to find the latest version using the old PAT from the env of the shell which starts the process)
 - Set up a test machine (VM/Docker) for fresh-machine bootstrap and fix what breaks, e.g. `gh` is not installed or authenticated yet when the scripts run `gh auth token`
 - Sync secrets from Bitwarden to the Linux keyring (`secret-tool`) only if a Linux secret is ever needed (none today)
-- Remove hard-coded paths (texlive 2026 in `dot_zprofile.tmpl`, mise shim path in `dot_zshenv.tmpl`) and the commented-out blocks in `.chezmoiexternal.toml.tmpl`
 ## Migration: CLI tools moved to mise
 One-off cleanup after pulling the change that moves neovim, oh-my-posh, tmux, eza, bat, fzf, fd, ripgrep and lazygit to mise.
 ### Linux

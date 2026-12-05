@@ -69,14 +69,15 @@ done
 unset sock
 {{- end }}
 
-if [ -x "$HOME/.local/share/mise/shims/nvim" ] || command -v nvim >/dev/null; then
+MISE_SHIMS="${MISE_DATA_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/mise}/shims"
+if [ -x "$MISE_SHIMS/nvim" ] || command -v nvim >/dev/null; then
   export EDITOR=nvim
 else
   export EDITOR=vim
 fi
 
 # GitHub token from gh (run `gh auth login`). Avoids API rate limits, e.g. chezmoi's gitHubReleases.
-export GH_TOKEN=$($HOME/.local/share/mise/shims/gh auth token 2>/dev/null)
+export GH_TOKEN=$("$MISE_SHIMS/gh" auth token 2>/dev/null)
 export GITHUB_TOKEN=$GH_TOKEN
 {{ if and .is_work (eq .chezmoi.os "darwin") -}}
 # Secrets. The rest come from the Keychain.
