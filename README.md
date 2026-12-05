@@ -5,8 +5,9 @@ sh -c "$(curl -fsLS get.chezmoi.io/lb)" -- init --apply andrezz-b
 ## Improvements
 - Maintainer dot files https://github.com/twpayne/dotfiles/blob/master/home/.chezmoi.toml.tmpl
 - bw-cli-install fails after updating github PAT (the template tries to find the latest version using the old PAT from the env of the shell which starts the process)
-- Replace the `Secret-GitHubAPIPAT` Bitwarden lookups in the Linux scripts with `gh auth token` (also avoids Bitwarden unlock prompts on every apply, since script templates are rendered each time)
-- Sync secrets from Bitwarden to the Linux keyring (`secret-tool`), like the macOS Keychain script
+- Set up a test machine (VM/Docker) for fresh-machine bootstrap and fix what breaks, e.g. `gh` is not installed or authenticated yet when the scripts run `gh auth token`
+- Sync secrets from Bitwarden to the Linux keyring (`secret-tool`) only if a Linux secret is ever needed (none today)
+- Add short `echo` messages to the chezmoi scripts saying what is happening, especially before steps that prompt for a password (sudo, Bitwarden), so it is clear what and why you are typing it
 - Merge the repeated `{{ if not .is_work }}` blocks in `.chezmoiignore`
 - Remove hard-coded paths (texlive 2026 in `dot_zprofile.tmpl`, mise shim path in `dot_zshenv.tmpl`) and the commented-out blocks in `.chezmoiexternal.toml.tmpl`
 ## Migration: CLI tools moved to mise
