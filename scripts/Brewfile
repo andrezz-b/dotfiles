@@ -1,22 +1,8 @@
 # Packages
-brew "zsh"              
+brew "zsh"
 brew "git"              # Version control
-
-# CLI Tools
-brew "eza"              # Modern ls replacement
-brew "bat"              # Cat with syntax highlighting
-brew "fzf"              # Fuzzy finder
-brew "fd"               # Modern find replacement
-brew "mise"             # Runtime version manager
-brew "lazygit"
-brew "ripgrep"
+brew "mise"             # Runtime version manager (installs the CLI tools, see dot_config/mise/config.toml.tmpl)
 brew "imagemagick"
-brew "neovim"           # Text editor
-
-
-# Terminal & Prompt
-brew "tmux"             # Terminal multiplexer
-brew "jandedobbeleer/oh-my-posh/oh-my-posh"  # Prompt theme engine
 
 # Applications
 cask "font-jetbrains-mono-nerd-font"

@@ -22,18 +22,8 @@ sudo apt-get install -y \
     libxcb-xkb1 \
     libsecret-tools
 
-# FUSE is needed to run the nvim AppImage (package name differs before Ubuntu 24.04)
-if apt-cache show libfuse2t64 >/dev/null 2>&1; then
-    sudo apt-get install -y libfuse2t64
-else
-    sudo apt-get install -y libfuse2
-fi
-
 # Create .local/bin directory
 mkdir -p ~/.local/bin
 
 # Install mise
 curl https://mise.run | sh
-
-# Install oh-my-posh
-curl -s https://ohmyposh.dev/install.sh | bash -s

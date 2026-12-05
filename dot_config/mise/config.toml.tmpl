@@ -7,7 +7,6 @@ zoxide = "latest"
 node = "26"
 python = "3.15"
 opencode = { version = "latest", allow_builds = "@opencode/cli" }
-{{ if eq .chezmoi.os "linux" -}}
 fzf = "latest"
 "aqua:junegunn/fzf/fzf-tmux" = "latest"
 ripgrep = "latest"
@@ -16,7 +15,8 @@ fd = "latest"
 eza = "latest"
 lazygit = "latest"
 tmux = "latest"
-{{ end -}}
+"aqua:neovim/neovim" = "latest"
+oh-my-posh = "latest"
 {{ if .is_work -}}
 claude = "latest"
 codex = "latest"

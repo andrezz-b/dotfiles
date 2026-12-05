@@ -1,0 +1,38 @@
+#!/bin/bash
+
+{{- $versions := "mise not installed" }}
+{{- if lookPath "mise" }}
+{{-   $versions = output "mise" "ls" "--current" "--no-header" | trim }}
+{{- end }}
+# Installed tool versions (re-runs when mise installs different versions):
+{{ $versions | splitList "\n" | join "\n" | replace "\n" "\n# " | printf "# %s" }}
+
+set -euo pipefail
+export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:/opt/homebrew/bin:$PATH"
+
+dir="$HOME/.local/share/zsh/completions"
+mkdir -p "$dir"
+
+gen() {
+    local name=$1 file=$2
+    shift 2
+    if ! command -v "$name" &>/dev/null; then
+        echo "⨯ $name not found, skipping completions"
+        return 0
+    fi
+    if ! "$name" "$@" > "$dir/$file.tmp" 2>/dev/null; then
+        rm -f "$dir/$file.tmp"
+        echo "⨯ Failed to generate $name completions"
+        return 0
+    fi
+    mv "$dir/$file.tmp" "$dir/$file"
+}
+
+gen mise _mise completion zsh
+gen sesh _sesh completion zsh
+gen bat _bat --completion zsh
+gen fd _fd --gen-completions zsh
+gen rg _rg --generate complete-zsh
+gen gh _gh completion -s zsh
+gen uv _uv generate-shell-completion zsh
+gen oh-my-posh _oh-my-posh completion zsh

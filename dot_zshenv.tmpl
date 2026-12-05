@@ -69,9 +69,7 @@ done
 unset sock
 {{- end }}
 
-if [ -x "$HOME/.local/bin/nvim" ]; then
-  export EDITOR=$HOME/.local/bin/nvim
-elif command -v nvim >/dev/null; then
+if [ -x "$HOME/.local/share/mise/shims/nvim" ] || command -v nvim >/dev/null; then
   export EDITOR=nvim
 else
   export EDITOR=vim
