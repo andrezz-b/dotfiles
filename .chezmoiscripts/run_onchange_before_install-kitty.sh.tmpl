@@ -9,7 +9,14 @@ echo "Installing/updating kitty..."
 # Replacing /Applications/kitty.app needs admin rights
 PRIV=/Applications/Privileges.app/Contents/MacOS/PrivilegesCLI
 [ -x "$PRIV" ] && "$PRIV" -a
-curl -L https://sw.kovidgoyal.net/kitty/installer.sh | sh /dev/stdin
+# Flaky: admin rights can lag, and a DMG left mounted by a failed run blocks the next one.
+install_kitty() {
+  for m in /tmp/kitty-install-*/mp; do hdiutil detach -force "$m" >/dev/null 2>&1 || true; done
+  rm -rf /tmp/kitty-install-* 2>/dev/null || true
+  curl -L https://sw.kovidgoyal.net/kitty/installer.sh | sh /dev/stdin
+}
+sleep 2
+install_kitty || { echo "kitty install failed, retrying..."; sleep 3; "$PRIV" -a || true; install_kitty; }
 {{- else -}}
 curl -L https://sw.kovidgoyal.net/kitty/installer.sh | sh /dev/stdin launch=n
 
