@@ -3,6 +3,7 @@
 set -euo pipefail
 
 if [ "$SHELL" != "$(which zsh)" ]; then
+    echo "Setting zsh as default shell (sudo password for /etc/shells, then your user password for chsh)..."
     # Check if zsh is in /etc/shells
     if ! grep -q "$(which zsh)" /etc/shells; then
         echo "$(which zsh)" | sudo tee -a /etc/shells >/dev/null

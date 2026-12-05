@@ -4,6 +4,7 @@
 
 set -euo pipefail
 
+echo "Installing/updating kitty..."
 {{ if eq .chezmoi.os "darwin" -}}
 # Replacing /Applications/kitty.app needs admin rights
 PRIV=/Applications/Privileges.app/Contents/MacOS/PrivilegesCLI

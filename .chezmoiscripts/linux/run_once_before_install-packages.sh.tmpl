@@ -3,6 +3,7 @@
 set -euo pipefail
 
 # Update package list
+echo "Installing apt packages (sudo password needed)..."
 sudo apt-get update
 
 # Install packages
@@ -24,4 +25,5 @@ sudo apt-get install -y \
 mkdir -p ~/.local/bin
 
 # Install mise
+echo "Installing mise..."
 curl https://mise.run | sh
