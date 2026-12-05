@@ -9,15 +9,20 @@
 [user]
 	name = Andrej B
 	email = abozic389@gmail.com
+	signingkey = ~/.ssh/id_personal.pub
 [init]
 	defaultBranch = main
 [core]
 	autocrlf = input
 
+[gpg]
+	format = ssh
+[gpg "ssh"]
+	allowedSignersFile = ~/.ssh/allowed_signers
 [commit]
-	gpgsign = false
+	gpgsign = true
 [tag]
-	gpgSign = false
+	gpgSign = true
 
 [url "git@github.com:"]
     insteadOf = https://github.com/

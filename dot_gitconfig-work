@@ -1,6 +1,6 @@
 [user]
 	email = andrej.bozic@lego.com
-	signingkey = 4745DE879CF15C44
+	signingkey = ~/.ssh/id_work.pub
 
 [commit]
 	gpgsign = true
