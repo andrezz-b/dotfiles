@@ -4,7 +4,7 @@ Source of truth for two machines: a macOS **work** Mac (LEGO) and a Linux **pers
 
 ## Work vs personal
 - `.is_work` (a `promptBoolOnce` in `.chezmoi.toml.tmpl`) decides. Gate work-only content with `{{ if .is_work }}` or `.chezmoiignore`.
-- `.chezmoiignore` also keeps `README.md`, `AGENTS.md`, `CLAUDE.md` and `scripts/` out of `$HOME`, and the OS-specific `.chezmoiscripts/<os>/` of the other OS.
+- `.chezmoiignore` also keeps `README.md`, `AGENTS.md`, `CLAUDE.md`, `scripts/` and `docs/` out of `$HOME`, and the OS-specific `.chezmoiscripts/<os>/` of the other OS.
 
 ## Secrets
 - Bitwarden is the source (folder `Work/LEGO/Secrets`, item name == env var name). Never write a secret value into this repo or a rendered file.
