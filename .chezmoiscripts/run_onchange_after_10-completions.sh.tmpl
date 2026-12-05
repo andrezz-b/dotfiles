@@ -8,7 +8,8 @@
 {{ $versions | splitList "\n" | join "\n" | replace "\n" "\n# " | printf "# %s" }}
 
 set -euo pipefail
-export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:/opt/homebrew/bin:$PATH"
+MISE_SHIMS="${MISE_DATA_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/mise}/shims"
+export PATH="$MISE_SHIMS:$HOME/.local/bin:/opt/homebrew/bin:$PATH"
 
 dir="$HOME/.local/share/zsh/completions"
 mkdir -p "$dir"
@@ -35,4 +36,3 @@ gen fd _fd --gen-completions zsh
 gen rg _rg --generate complete-zsh
 gen gh _gh completion -s zsh
 gen uv _uv generate-shell-completion zsh
-gen oh-my-posh _oh-my-posh completion zsh

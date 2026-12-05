@@ -9,13 +9,6 @@ sh -c "$(curl -fsLS get.chezmoi.io/lb)" -- init --apply andrezz-b
 - Sync secrets from Bitwarden to the Linux keyring (`secret-tool`) only if a Linux secret is ever needed (none today)
 ## Migration: CLI tools moved to mise
 One-off cleanup after pulling the change that moves neovim, oh-my-posh, tmux, eza, bat, fzf, fd, ripgrep and lazygit to mise.
-### Linux
-- [ ] `chezmoi apply`, then `mise install` if it did not already run
-- [ ] `rm ~/.local/bin/nvim` (old AppImage, shadows the mise nvim)
-- [ ] Remove the old oh-my-posh: `rm ~/.local/bin/oh-my-posh`
-- [ ] `rm ~/.local/share/zsh/completions/_{bat,fd,rg}` if they are stale, then `chezmoi apply` regenerates them
-- [ ] Optional: `sudo apt remove libfuse2t64` (or `libfuse2`), only needed for the AppImage
-- [ ] Open a new shell and check `which nvim oh-my-posh` points to `~/.local/share/mise/shims`
 ### macOS
 - [ ] `brew uninstall neovim oh-my-posh tmux eza bat fzf fd ripgrep lazygit` (also `brew untap jandedobbeleer/oh-my-posh`)
 - [ ] `chezmoi apply` (installs the tools with mise and regenerates completions)
