@@ -17,7 +17,7 @@ Read `../lego-update-ai-models/SKILL.md` and follow it completely. This skill on
 ## After the upstream skill is done
 
 1. List what changed: `chezmoi status`.
-2. For each tracked target the upstream skill edited, sync it back: `chezmoi re-add <file>`. Tracked targets: `~/.codex/config.toml`, `~/.pi/agent/models.json`, `~/.pi/agent/settings.json`, `~/.config/opencode/opencode.jsonc`. Skip any that `chezmoi managed` does not list.
+2. For each tracked target the upstream skill edited, sync it back with `chezmoi re-add <file>`. Tracked plain-file targets: `~/.codex/config.toml`, `~/.pi/agent/models.json`, and `~/.pi/agent/settings.json`. Skip any that `chezmoi managed` does not list. `~/.config/opencode/opencode.jsonc` is rendered from `dot_config/opencode/opencode.jsonc.tmpl`; manually carry OpenCode model/provider changes into that template and preserve its `.is_work` condition. Never re-add the rendered OpenCode config.
 3. Show `git -C ~/.local/share/chezmoi diff --stat`. Do not commit; the user does that.
 
 Done when `chezmoi status` shows no drift for those files.

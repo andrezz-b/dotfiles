@@ -15,7 +15,7 @@ Source of truth for two machines: a macOS **work** Mac (LEGO) and a Linux **pers
 Follows the Atlas `atlas-harness-setup` skill (`LEGO/atlas-agora`). Verify with its `references/check.zsh`.
 - Tools via mise: `dot_config/mise/config.toml.tmpl` (claude, codex, opencode, pi, gh, jq; `minimum_release_age = "3d"`).
 - `private_dot_claude/modify_settings.json.tmpl` only **adds missing keys** to `~/.claude/settings.json` (Claude Code rewrites it too). Model IDs live in the live file, not here.
-- Tracked plain files (not templates, so `chezmoi re-add` works): `dot_codex/`, `dot_pi/`, `dot_config/opencode/opencode.jsonc`. They are owned by the `lego-update-ai-models-chezmoi` skill (`dot_agents/skills/`), which runs the upstream model updater and then `chezmoi re-add`s.
+- Tracked plain files (not templates, so `chezmoi re-add` works): `dot_codex/` and `dot_pi/`. The OpenCode config is `dot_config/opencode/opencode.jsonc.tmpl`: update checks are shared, while its provider/model config is gated by `.is_work`. The `lego-update-ai-models-chezmoi` skill (`dot_agents/skills/`) owns model updates; sync OpenCode model changes into the template without removing the work-only condition.
 - Upstream skills are installed by `.chezmoiscripts/run_onchange_after_install-skills.sh.tmpl`; only own skills live in `dot_agents/skills/`.
 
 ## Working here

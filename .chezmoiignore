@@ -18,5 +18,4 @@ CLAUDE.md
 .claude/skills/lego-update-ai-models-chezmoi
 .codex
 .pi
-.config/opencode/opencode.jsonc
 {{ end }}
