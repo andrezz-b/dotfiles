@@ -27,8 +27,9 @@ delete-secret() {
 }
 {{- end }}
 
-# Update everything that is installed
-uu() {
+# Update global tools without using the current project's configuration
+uu() (
+  cd "$HOME" || return 1
   local failed=0
 {{- if eq .chezmoi.os "darwin" }}
   [[ -x /Applications/Privileges.app/Contents/MacOS/PrivilegesCLI ]] && /Applications/Privileges.app/Contents/MacOS/PrivilegesCLI -a
@@ -47,15 +48,15 @@ uu() {
   if command -v mise >/dev/null; then
     # Fails when mise was installed another way (e.g. brew); ignore
     mise self-update -y || true
-    mise -y upgrade --bump || failed=1
-    mise -y prune || failed=1
+    # Mise cleans up replaced global versions when no tracked config needs them.
+    mise -y upgrade --global --bump || failed=1
     mise -y cache clear || failed=1
   fi
   command -v gh >/dev/null && { gh skill update --all || failed=1; }
   command -v pi >/dev/null && { pi update --extensions || failed=1; }
   command -v chezmoi >/dev/null && { chezmoi update || failed=1; }
   return $failed
-}
+)
 
 # Bitwarden SSH agent
 {{- if eq .chezmoi.os "darwin" }}
